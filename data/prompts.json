@@ -1,0 +1,362 @@
+[
+  {
+    "id": "nature_001",
+    "category": "nature",
+    "prompt": "lone birch tree in a wide grass field, late afternoon sun casting long sharp shadows",
+    "seed": 42
+  },
+  {
+    "id": "nature_002",
+    "category": "nature",
+    "prompt": "rocky New England coastline with crashing waves and bleached driftwood, overcast morning light",
+    "seed": 42
+  },
+  {
+    "id": "nature_003",
+    "category": "nature",
+    "prompt": "dense pine forest edge meeting a sunlit meadow, deep blue shadows under the trees",
+    "seed": 42
+  },
+  {
+    "id": "nature_004",
+    "category": "nature",
+    "prompt": "weathered stone outcrop above a still pond at dawn, mist clinging to reeds",
+    "seed": 42
+  },
+  {
+    "id": "landscape_001",
+    "category": "landscape",
+    "prompt": "rolling Vermont hills in autumn with a single red barn, warm October sunlight",
+    "seed": 42
+  },
+  {
+    "id": "landscape_002",
+    "category": "landscape",
+    "prompt": "flat Midwest cornfield with distant grain silos under a wide pale sky at noon",
+    "seed": 42
+  },
+  {
+    "id": "landscape_003",
+    "category": "landscape",
+    "prompt": "Cape Cod dunes with beach grass bending in wind, low summer afternoon light",
+    "seed": 42
+  },
+  {
+    "id": "landscape_004",
+    "category": "landscape",
+    "prompt": "snow-covered farmland with bare oak trees and a wooden fence line, gray winter dusk",
+    "seed": 42
+  },
+  {
+    "id": "landscape_005",
+    "category": "landscape",
+    "prompt": "arid western plain with isolated water tower and railway crossing, harsh midday sun",
+    "seed": 42
+  },
+  {
+    "id": "city_001",
+    "category": "city",
+    "prompt": "empty Manhattan street corner at sunrise, brick facades washed in pink light, no figures",
+    "seed": 42
+  },
+  {
+    "id": "city_002",
+    "category": "city",
+    "prompt": "woman alone at an upper window of a stone apartment building, afternoon shadows on the wall",
+    "seed": 42
+  },
+  {
+    "id": "city_003",
+    "category": "city",
+    "prompt": "narrow alley between brownstones with laundry lines, fierce late summer sunlight on red brick",
+    "seed": 42
+  },
+  {
+    "id": "city_004",
+    "category": "city",
+    "prompt": "empty office building lit from within at twilight, single figure visible behind glass",
+    "seed": 42
+  },
+  {
+    "id": "city_005",
+    "category": "city",
+    "prompt": "downtown corner storefront with green awning and hand-painted sign, quiet Sunday morning",
+    "seed": 42
+  },
+  {
+    "id": "cars_001",
+    "category": "cars",
+    "prompt": "vintage sedan parked outside a roadside motel at dusk, neon sign just lighting up",
+    "seed": 42
+  },
+  {
+    "id": "cars_002",
+    "category": "cars",
+    "prompt": "lone driver inside a parked car at a quiet overlook, late afternoon glare on the windshield",
+    "seed": 42
+  },
+  {
+    "id": "cars_003",
+    "category": "cars",
+    "prompt": "row of 1950s automobiles outside a downtown movie theater, dim evening light and marquee glow",
+    "seed": 42
+  },
+  {
+    "id": "cars_004",
+    "category": "cars",
+    "prompt": "empty filling station with two pumps and a single black coupe, harsh noon sun on white walls",
+    "seed": 42
+  },
+  {
+    "id": "biking_001",
+    "category": "biking",
+    "prompt": "single cyclist on an empty country road between hayfields, long late afternoon shadows",
+    "seed": 42
+  },
+  {
+    "id": "biking_002",
+    "category": "biking",
+    "prompt": "bicycle leaning against a clapboard storefront on a quiet small town street, summer noon",
+    "seed": 42
+  },
+  {
+    "id": "biking_003",
+    "category": "biking",
+    "prompt": "boy riding a bicycle past a row of identical suburban houses at dusk, porch lights on",
+    "seed": 42
+  },
+  {
+    "id": "schools_001",
+    "category": "schools",
+    "prompt": "empty brick schoolhouse with tall arched windows on an autumn afternoon, leaves on the steps",
+    "seed": 42
+  },
+  {
+    "id": "schools_002",
+    "category": "schools",
+    "prompt": "vacant classroom with rows of wooden desks, slanted morning light through tall windows",
+    "seed": 42
+  },
+  {
+    "id": "schools_003",
+    "category": "schools",
+    "prompt": "single child sitting alone on schoolhouse front steps, hard summer light on white siding",
+    "seed": 42
+  },
+  {
+    "id": "schools_004",
+    "category": "schools",
+    "prompt": "empty schoolyard with chain link fence and a basketball hoop, low winter sun and long shadows",
+    "seed": 42
+  },
+  {
+    "id": "roads_001",
+    "category": "roads",
+    "prompt": "empty two-lane highway curving past a lone gas station at twilight, telephone poles receding",
+    "seed": 42
+  },
+  {
+    "id": "roads_002",
+    "category": "roads",
+    "prompt": "rural road cutting through wheat fields under a vast pale sky, midday heat shimmer",
+    "seed": 42
+  },
+  {
+    "id": "roads_003",
+    "category": "roads",
+    "prompt": "rain-slick city street at dawn with a single yellow taxi and reflected red traffic light",
+    "seed": 42
+  },
+  {
+    "id": "roads_004",
+    "category": "roads",
+    "prompt": "desert blacktop with a distant figure walking, harsh shadow under a roadside billboard",
+    "seed": 42
+  },
+  {
+    "id": "bus_stop_001",
+    "category": "bus_stop",
+    "prompt": "single woman with a coat and suitcase waiting at a small town bus shelter, gray winter morning",
+    "seed": 42
+  },
+  {
+    "id": "bus_stop_002",
+    "category": "bus_stop",
+    "prompt": "empty roadside bus bench under a single fluorescent light at 3am, dark fields beyond",
+    "seed": 42
+  },
+  {
+    "id": "bus_stop_003",
+    "category": "bus_stop",
+    "prompt": "two figures waiting under a metal bus stop awning in late summer afternoon, sharp diagonal shadow",
+    "seed": 42
+  },
+  {
+    "id": "bus_stop_004",
+    "category": "bus_stop",
+    "prompt": "lone Greyhound bus stop in front of a brick drugstore at dusk, neon sign just turning on",
+    "seed": 42
+  },
+  {
+    "id": "bars_001",
+    "category": "bars",
+    "prompt": "three figures at a late-night corner diner counter seen through a curved window, deep blue street outside",
+    "seed": 42
+  },
+  {
+    "id": "bars_002",
+    "category": "bars",
+    "prompt": "empty wood-paneled tavern interior at midday, single shaft of sunlight on the bar",
+    "seed": 42
+  },
+  {
+    "id": "bars_003",
+    "category": "bars",
+    "prompt": "woman alone at a small cocktail table by a tall window, warm interior lamp against blue evening",
+    "seed": 42
+  },
+  {
+    "id": "bars_004",
+    "category": "bars",
+    "prompt": "neon-lit corner bar exterior on a rainy night, two shadowed figures visible through the doorway",
+    "seed": 42
+  },
+  {
+    "id": "opera_house_001",
+    "category": "opera_house",
+    "prompt": "empty red velvet theater seats lit by sidelights, ornate balcony rail in deep shadow",
+    "seed": 42
+  },
+  {
+    "id": "opera_house_002",
+    "category": "opera_house",
+    "prompt": "single usher standing in a grand carpeted lobby beneath a chandelier, warm sconces and dark walls",
+    "seed": 42
+  },
+  {
+    "id": "opera_house_003",
+    "category": "opera_house",
+    "prompt": "ornate opera house facade at dusk with marquee lights, lone figure climbing the steps",
+    "seed": 42
+  },
+  {
+    "id": "opera_house_004",
+    "category": "opera_house",
+    "prompt": "woman alone in a private theater box during intermission, golden footlights below the dark stage",
+    "seed": 42
+  },
+  {
+    "id": "beach_001",
+    "category": "beach",
+    "prompt": "empty wooden lifeguard chair on white sand at midday, sharp blue shadow beneath",
+    "seed": 42
+  },
+  {
+    "id": "beach_002",
+    "category": "beach",
+    "prompt": "two figures in old-fashioned bathing suits walking a long empty shoreline at late afternoon",
+    "seed": 42
+  },
+  {
+    "id": "beach_003",
+    "category": "beach",
+    "prompt": "shingled beach cottage with closed shutters above the dunes, evening pink light on white trim",
+    "seed": 42
+  },
+  {
+    "id": "beach_004",
+    "category": "beach",
+    "prompt": "empty boardwalk and shuttered concession stand under bright off-season morning sun",
+    "seed": 42
+  },
+  {
+    "id": "nighttime_001",
+    "category": "nighttime",
+    "prompt": "all-night diner glowing on an empty street corner, warm yellow interior against deep blue darkness",
+    "seed": 42
+  },
+  {
+    "id": "nighttime_002",
+    "category": "nighttime",
+    "prompt": "single lit window in a dark apartment building, woman seated reading, the rest of the facade in shadow",
+    "seed": 42
+  },
+  {
+    "id": "nighttime_003",
+    "category": "nighttime",
+    "prompt": "deserted small town main street at midnight, single streetlamp pooling on the pavement",
+    "seed": 42
+  },
+  {
+    "id": "nighttime_004",
+    "category": "nighttime",
+    "prompt": "lone hotel room window seen from outside at 1am, lamp burning beside an empty bed",
+    "seed": 42
+  },
+  {
+    "id": "nighttime_005",
+    "category": "nighttime",
+    "prompt": "empty subway platform at 2am, fluorescent overhead lights and a single figure on a bench",
+    "seed": 42
+  },
+  {
+    "id": "park_001",
+    "category": "park",
+    "prompt": "empty green park bench beneath a tall elm in late afternoon, sharp shadow stretched on the grass",
+    "seed": 42
+  },
+  {
+    "id": "park_002",
+    "category": "park",
+    "prompt": "lone figure feeding pigeons by a stone fountain, morning sun on pale gravel paths",
+    "seed": 42
+  },
+  {
+    "id": "park_003",
+    "category": "park",
+    "prompt": "small town park gazebo on a quiet Sunday afternoon, no figures, deep summer green and white paint",
+    "seed": 42
+  },
+  {
+    "id": "park_004",
+    "category": "park",
+    "prompt": "couple seated apart on a park bench in autumn, wind-blown leaves and long low sunlight",
+    "seed": 42
+  },
+  {
+    "id": "vista_001",
+    "category": "vista",
+    "prompt": "view from a high hotel window across rooftops at dawn, water tanks and chimneys in pink light",
+    "seed": 42
+  },
+  {
+    "id": "vista_002",
+    "category": "vista",
+    "prompt": "lighthouse on a bare headland seen from below, deep blue sea and harsh white walls at noon",
+    "seed": 42
+  },
+  {
+    "id": "vista_003",
+    "category": "vista",
+    "prompt": "long view down a railroad track between fields toward distant grain elevators, late afternoon",
+    "seed": 42
+  },
+  {
+    "id": "vista_004",
+    "category": "vista",
+    "prompt": "isolated victorian house on a hill overlooking a coastal inlet, dramatic side shadows at dusk",
+    "seed": 42
+  },
+  {
+    "id": "vista_005",
+    "category": "vista",
+    "prompt": "panorama of rooftops and church steeple from an attic window, gray overcast morning",
+    "seed": 42
+  },
+  {
+    "id": "vista_006",
+    "category": "vista",
+    "prompt": "wide view of a river bend with a single white bridge and small town beyond, warm summer evening",
+    "seed": 42
+  }
+]

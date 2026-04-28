@@ -1,0 +1,32 @@
+[project]
+name = "sdxl-auto"
+version = "0.1.0"
+description = "Autoresearch harness for SDXL+LoRA inference optimization on Hopper-style image generation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "modal>=0.65",
+    "openai>=1.50",
+    "Pillow>=10.0",
+    "pydantic>=2.0",
+    "rich>=13.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
