@@ -1,54 +1,50 @@
-"""CandidateRunner — translate a CandidateConfig into a deployed Modal class
-and execute the train prompt set against it.
+"""CandidateRunner — full lifecycle for one candidate file.
 
-NOT YET IMPLEMENTED. Build plan:
+Build plan:
 
-1. Generate parameterized Python source for `class_generate_cand.py` from a
-   CandidateConfig:
-     - app name = f"sdxl-auto-h100-cand-{config.candidate_id}"
-     - GPU = H100 (locked)
-     - image = base + any extra deps the config requires
-       (e.g. xformers, flash-attn, stable-fast)
-     - @modal.enter() body parameterized by config fields:
-         * scheduler swap via `pipeline.scheduler = <SchedulerClass>.from_config(...)`
-         * VAE swap via AutoencoderKL.from_pretrained(config.vae_id)
-         * precision via torch_dtype + .to(dtype=...)
-         * attention backend via per-backend setup
-         * channels_last toggles
-         * fuse_qkv toggle
-         * compile target/mode/fullgraph
-         * cuda_graph capture wrapper
-         * Tier C: `pre_init_code` and `post_init_code` pasted verbatim
-2. `modal deploy` the generated module under the unique app name.
-3. Wait for snapshot bake (first call triggers it).
-4. Use `modal.Cls.from_name(app_name, "SDXLGenerator").generate.remote(...)`
-   for each (prompt, seed) pair. Time each call.
-5. (Optional) After scoring, `modal app stop <app_name>` to free the deployed
-   slot. Keep the snapshot in case we want to revisit.
-6. Charge the budget (compute + driver overhead).
-7. Return CandidateRunResult with images + timings.
+  1. Validate file_content via harness.validator
+  2. Write to harness/candidates/cand_{id}.py
+  3. `modal deploy harness/candidates/cand_{id}.py`
+  4. Wait for first call → snapshot bake on H100 (~60s)
+  5. Run all (prompt, seed) pairs via Cls.from_name(...).generate.remote(...)
+     - Time each call
+     - Collect image bytes
+  6. (Optional) judge the images via harness.judge
+  7. (Optional) `modal app stop sdxl-auto-h100-cand-{id}` to free the slot
+  8. Return CandidateResult with images, latencies, judge results, status
 
-Open design questions to resolve before building:
-- Source-generation strategy: jinja2 template vs. AST manipulation vs. f-string?
-  (lean: jinja2 — readable, easy to debug, can diff candidates)
-- Concurrent candidates: only one container per candidate at a time, but multiple
-  candidates can deploy/run in parallel as separate apps. (Defer.)
-- Failure detection: timeouts, OOM, NaN — how do we surface these as
-  failure_tag values without parsing arbitrary stack traces?
-- Cleanup policy: how many candidate snapshots to keep before pruning?
+Async/parallel design:
+  - `run_candidate_async` returns awaitable so 4 candidates can run via
+    `asyncio.gather`. Each candidate's deploy + bake happens independently
+    on Modal's side; the local Python is just orchestrating.
+  - Modal deploys are blocking-but-fast (~1s); the bake is what takes ~60s.
+  - The judge calls (Tier 2) should be done outside this module — typically
+    after a batch of candidates has all returned, or in parallel via asyncio.
+
+Open implementation choices:
+  - Source generation: not needed since the agent writes the full file.
+  - Failure detection: parse Modal stack traces? Time out on long deploys?
+  - Cleanup: delete file? keep for diff inspection? (Lean: keep.)
 """
 
 from __future__ import annotations
 
-import time
+import asyncio
 from dataclasses import dataclass
+from pathlib import Path
 
-from harness.types import CandidateConfig
+from harness.types import CandidateConfig, CandidateResult
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CANDIDATES_DIR = REPO_ROOT / "harness" / "candidates"
 
 
 @dataclass
 class CandidateRunResult:
-    """Raw output from running a candidate; consumed by the scorer + frontier."""
+    """Raw output of running a candidate (no judge yet). Populated by run_candidate.
+
+    The agent loop combines this with judge results to produce the final
+    CandidateResult."""
 
     images: list[bytes]
     prompts: list[str]
@@ -70,33 +66,59 @@ def run_candidate(
     *,
     teardown_after: bool = True,
 ) -> CandidateRunResult:
-    """Run a candidate config on the (prompt, seed) train set.
+    """Synchronous version. Validates, deploys, runs, optionally tears down.
 
-    Not yet implemented — see module docstring for the build plan.
-    """
+    Not yet implemented — see module docstring."""
     raise NotImplementedError(
-        "CandidateRunner is the next major build target. See harness/runner.py docstring."
+        "run_candidate is the next major build target. See harness/runner.py docstring."
+    )
+
+
+async def run_candidate_async(
+    config: CandidateConfig,
+    prompts: list[str],
+    seeds: list[int],
+    *,
+    teardown_after: bool = True,
+) -> CandidateRunResult:
+    """Async version. Used by the orchestrator's batch dispatch via asyncio.gather.
+
+    Not yet implemented."""
+    raise NotImplementedError(
+        "run_candidate_async — implementation depends on Modal's async API integration."
+    )
+
+
+async def run_batch(
+    configs: list[CandidateConfig],
+    prompts: list[str],
+    seeds: list[int],
+    *,
+    teardown_after: bool = True,
+) -> list[CandidateRunResult]:
+    """Run a batch of candidates in parallel. Used by the orchestrator's iteration loop."""
+    return await asyncio.gather(
+        *[run_candidate_async(c, prompts, seeds, teardown_after=teardown_after) for c in configs]
     )
 
 
 def estimate_cost(config: CandidateConfig, num_train_pairs: int) -> float:
     """Heuristic: how much will running this candidate cost?
 
-    Used by the agent's `cost_estimate` field to enforce cheap-first ordering.
-    """
+    Used by the agent's cheap-first ordering. The agent reads this before
+    proposing expensive changes so it stays inside its budget."""
     H100_HOURLY = 3.0
     BAKE_OVERHEAD_S = 60.0  # snapshot bake on H100, approximate
-    PER_INFERENCE_S = 5.0   # warm latency + container roundtrip
+    PER_INFERENCE_S = 5.0  # warm latency + container roundtrip
 
-    # Tier C code patches likely require fresh deps and longer image build.
-    if config.pre_init_code or config.post_init_code:
-        BAKE_OVERHEAD_S += 60.0
-
-    # Compile modes add to bake time.
-    if config.compile_mode == "max-autotune":
+    # Heuristics: detect potentially-expensive Python in the file_content.
+    if "torch.compile" in config.file_content and "max-autotune" in config.file_content:
         BAKE_OVERHEAD_S += 90.0
-    elif config.compile_mode == "reduce-overhead":
+    elif "torch.compile" in config.file_content:
         BAKE_OVERHEAD_S += 30.0
+
+    if "stable-fast" in config.file_content or "tensorrt" in config.file_content.lower():
+        BAKE_OVERHEAD_S += 60.0  # likely needs extra dep install
 
     total_seconds = BAKE_OVERHEAD_S + (PER_INFERENCE_S * num_train_pairs)
     return (H100_HOURLY / 3600.0) * total_seconds

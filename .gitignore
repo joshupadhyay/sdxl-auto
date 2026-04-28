@@ -1,8 +1,25 @@
-
-
-
+# Secrets
 *.env
+!.env.example
 
+# Test artifacts
+/tests.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# uv
+.venv/
+
+# Local-only baseline cache (60 baselines stored in Modal volume; tmp dir is large)
 outputs/h100_baselines*
 
-/tests
+# Pytest cache
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
